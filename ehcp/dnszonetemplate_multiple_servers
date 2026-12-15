@@ -24,7 +24,7 @@ webmail.{domainname}.   IN A    {webserverips}
 ftp.{domainname}.       IN CNAME        {domainname}.
 www.{domainname}.       IN CNAME        {domainname}.
 {domainname}.           IN MX  10 mail.{domainname}.
-{domainname}.           IN TXT "v=spf1 a mx"
+{domainname}.           IN TXT "v=spf1 a mx -all"
 _dmarc.{domainname}. IN TXT "v=DMARC1; p=none;"
 
 {customdns}
