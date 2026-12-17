@@ -1889,7 +1889,7 @@ function ModifyPHPIniConfigForFile(){
 			sed -i "s#^post_max_size.*#post_max_size = 1024M#g" "$PHPINIFILE"
 			
 			# And for gods sake, please set error reporting so that it doesn't annoy anyone!
-			sed -i "s#^error_reporting.*#error_reporting = E_ALL \& \~E_DEPRECATED \& \~E_NOTICE \& \~E_STRICT#g" "$PHPINIFILE"
+			sed -i "s#^error_reporting.*#error_reporting = E_ALL \& \~E_DEPRECATED \& \~E_NOTICE \& \~E_STRICT \& \~E_WARNING#g" "$PHPINIFILE"
 			
 			# Set max execution time higher to 180 seconds
 			sed -i "s#^max_execution_time.*#max_execution_time = 180#g" "$PHPINIFILE"
