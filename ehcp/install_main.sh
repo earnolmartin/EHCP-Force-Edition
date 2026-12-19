@@ -1951,6 +1951,16 @@ OPTIONS=\"-n 0 -m /var/spool/postfix/var/run/saslauthd -r\"
 		sed -i 's;^PIDFile=.*;#PIDFile=/var/run/saslauthd/saslauthd.pid;g' "/lib/systemd/system/saslauthd.service"
 		systemctl daemon-reload
 		manageService "saslauthd" "restart"
+		
+		# Sasl symlink fix
+		src="/var/run/saslauthd"
+		dst="/var/spool/postfix/var/run/saslauthd"
+
+		if [ -d "$src" ] && [ -d "$dst" ] && [ -z "$(ls -A "$src" 2>/dev/null)" ]; then
+		  rmdir "$src"
+		  ln -s "$dst" "$src"
+		  postfix reload
+		fi
 	fi
 }
 
